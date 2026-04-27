@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Questionnaire — Culture Financière</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue:       #1d4ed8;
+      --blue-light: #eff6ff;
+      --blue-mid:   #bfdbfe;
+      --text:       #1e293b;
+      --muted:      #64748b;
+      --border:     #e2e8f0;
+      --bg:         #f8fafc;
+      --white:      #ffffff;
+      --success:    #059669;
+      --success-bg: #ecfdf5;
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 40px 16px 80px;
+    }
+    .card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 24px rgba(0,0,0,.06);
+      overflow: hidden;
+    }
+    .header { background: var(--blue); padding: 36px 40px 28px; color: white; }
+    .header-tag { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin-bottom: 8px; }
+    .header h1 { font-family: 'DM Serif Display', serif; font-size: 1.75rem; font-weight: 400; line-height: 1.2; margin-bottom: 12px; }
+    .header p { font-size: .875rem; opacity: .85; max-width: 520px; }
+    .progress-wrap { padding: 18px 40px; border-bottom: 1px solid var(--border); }
+    .progress-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .progress-row span { font-size: .78rem; color: var(--muted); font-weight: 500; }
+    .progress-track { background: var(--blue-mid); border-radius: 99px; height: 5px; }
+    .progress-fill { background: var(--blue); height: 5px; border-radius: 99px; width: 0%; transition: width .35s ease; }
+    .questions { padding: 32px 40px; display: flex; flex-direction: column; gap: 28px; }
+    .q-block { display: flex; flex-direction: column; gap: 8px; }
+    .q-block label { display: flex; align-items: flex-start; gap: 12px; font-weight: 600; font-size: .9rem; color: var(--text); }
+    .q-num { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border-radius: 50%; background: var(--blue-light); color: var(--blue); font-size: .72rem; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    textarea { width: 100%; min-height: 88px; border: 1.5px solid var(--border); border-radius: 10px; padding: 12px 14px; font-family: 'DM Sans', sans-serif; font-size: .875rem; color: var(--text); resize: vertical; transition: border-color .18s, box-shadow .18s; background: var(--bg); }
+    textarea::placeholder { color: #94a3b8; }
+    textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(29,78,216,.12); background: var(--white); }
+    .divider { border: none; border-top: 1px solid var(--border); }
+    .footer { padding: 24px 40px 36px; border-top: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .btn-send { background: var(--blue); color: white; border: none; padding: 14px 48px; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: .95rem; font-weight: 700; cursor: pointer; transition: background .18s, transform .12s; box-shadow: 0 2px 8px rgba(29,78,216,.3); display: flex; align-items: center; gap: 10px; }
+    .btn-send:hover { background: #1e40af; transform: translateY(-1px); }
+    .btn-send:disabled { background: #94a3b8; cursor: default; transform: none; box-shadow: none; }
+    .spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.4); border-top-color: white; border-radius: 50%; animation: spin .7s linear infinite; display: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .note { font-size: .75rem; color: var(--muted); text-align: center; }
+    .success-msg { display: none; background: var(--success-bg); border: 1.5px solid #6ee7b7; border-radius: 12px; padding: 20px 24px; text-align: center; color: var(--success); font-weight: 600; font-size: .9rem; width: 100%; }
+    .success-msg span { display: block; font-weight: 400; font-size: .8rem; margin-top: 4px; color: #047857; }
+    .error-msg { display: none; background: #fef2f2; border: 1.5px solid #fecaca; border-radius: 12px; padding: 16px 20px; text-align: center; color: #dc2626; font-size: .85rem; width: 100%; }
+    @media (max-width: 560px) { .header { padding: 28px 24px 20px; } .progress-wrap { padding: 16px 24px; } .questions { padding: 24px; } .footer { padding: 20px 24px 28px; } }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div class="header-tag">Questionnaire qualitatif</div>
+    <h1>Culture Financière</h1>
+    <p>Ce questionnaire est confidentiel et prend environ 10 à 15 minutes. Il n'y a pas de bonne ou mauvaise réponse — réponds simplement avec tes propres mots. Merci pour ta participation !</p>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-row">
+      <span>Progression</span>
+      <span id="progressLabel">0 / 19 réponses</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+  <div class="questions" id="questionsContainer"></div>
+  <div class="footer">
+    <button class="btn-send" id="btnSend" onclick="submitForm()">
+      <span id="btnText">Envoyer mes réponses</span>
+      <div class="spinner" id="spinner"></div>
+    </button>
+    <p class="note">Tes réponses sont transmises de façon anonyme et sécurisée.</p>
+    <div class="success-msg" id="successMsg">
+      ✅ Réponses envoyées avec succès !
+      <span>Tu peux fermer cette page. Merci pour ta participation !</span>
+    </div>
+    <div class="error-msg" id="errorMsg">
+      ❌ Erreur lors de l'envoi. Vérifie ta connexion internet et réessaie.
+    </div>
+  </div>
+</div>
+
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwF-TIRGnIQ72ugJWPm33ikHQU00nGDSUCQNQE-RIW2PyOlaNva0M4x-A0E8HvhgoSrjQ/exec';
+
+const questions = [
+  "Lorsque je te parle de finance, quels sont les premiers mots qui te viennent à l'esprit ?",
+  "Saurais-tu me décrire avec tes propres mots ce qu'est une crise financière ?",
+  "Quels sont pour toi les différents types d'investissements qui existent, tous confondus ?",
+  "Comment aimerais-tu développer ta culture financière ? (vidéos, infos, avec tes amis, exercices...)",
+  "Selon toi, apprendre le mécanisme de l'investissement est-il une nécessité, et pourquoi ?",
+  "Où te vois-tu dans 20 ans, et comment comptes-tu t'y prendre ?",
+  "As-tu déjà fait des investissements ?",
+  "Qu'est-ce qui te fait le plus peur quand on parle de « marchés financiers » ou de « bourse » ?",
+  "Si tu recevais 50 000 € demain avec l'obligation de les investir, vers qui ou quoi te tournerais-tu en premier pour ne pas faire d'erreur ?",
+  "Qu'est-ce qui te manque aujourd'hui (temps, argent, confiance, connaissances) pour te sentir serein face à ton avenir financier ?",
+  "Peux-tu me décrire le « pire scénario » pour toi si tu décidais de commencer à investir ?",
+  "Si tu avais accès à une formation sur la finance, quel serait l'unique sujet que tu voudrais maîtriser avant tous les autres ?",
+  "Quelle est la différence fondamentale, selon toi, entre « épargner » et « investir » ?",
+  "Préférerais-tu gagner moins mais avec une sécurité totale, ou prendre des risques pour viser une indépendance rapide ? Pourquoi ?",
+  "Comment décrirais-tu l'attitude de ton entourage proche vis-à-vis de l'investissement ? Est-ce un sujet tabou, moteur ou stressant ?",
+  "As-tu des bases en culture financière ? Sais-tu ce qu'est une action, une obligation, un ETF ?",
+  "Comment fais-tu tes propres recherches pour développer ta culture financière ?",
+  "Une plateforme qui réunirait des vidéos, des exercices progressifs, des cours complets avec explications d'experts — dans le seul but d'apprendre la finance — ça t'intéresserait ?",
+  "Quand je te dis « culture financière », donne-moi les trois mots qui te viennent en premier."
+];
+
+const container = document.getElementById('questionsContainer');
+questions.forEach((q, i) => {
+  if (i > 0) { const hr = document.createElement('hr'); hr.className = 'divider'; container.appendChild(hr); }
+  const block = document.createElement('div');
+  block.className = 'q-block';
+  block.innerHTML = `
+    <label for="q${i}"><span class="q-num">${i+1}</span><span>${q}</span></label>
+    <textarea id="q${i}" placeholder="Ta réponse…" oninput="updateProgress()"></textarea>
+  `;
+  container.appendChild(block);
+});
+
+function updateProgress() {
+  let filled = 0;
+  for (let i = 0; i < questions.length; i++) {
+    if (document.getElementById('q'+i).value.trim()) filled++;
+  }
+  document.getElementById('progressLabel').textContent = `${filled} / ${questions.length} réponses`;
+  document.getElementById('progressFill').style.width = (filled / questions.length * 100) + '%';
+}
+
+async function submitForm() {
+  const answers = [];
+  let hasAny = false;
+  for (let i = 0; i < questions.length; i++) {
+    const val = document.getElementById('q'+i).value.trim();
+    answers.push(val);
+    if (val) hasAny = true;
+  }
+  if (!hasAny) { alert("Merci de répondre à au moins quelques questions avant d'envoyer !"); return; }
+
+  const btn = document.getElementById('btnSend');
+  btn.disabled = true;
+  document.getElementById('btnText').textContent = 'Envoi en cours…';
+  document.getElementById('spinner').style.display = 'block';
+  document.getElementById('errorMsg').style.display = 'none';
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ timestamp: new Date().toLocaleString('fr-FR'), answers })
+    });
+    document.getElementById('spinner').style.display = 'none';
+    document.getElementById('btnText').textContent = '✓ Envoyé';
+    document.getElementById('successMsg').style.display = 'block';
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  } catch(err) {
+    btn.disabled = false;
+    document.getElementById('spinner').style.display = 'none';
+    document.getElementById('btnText').textContent = 'Envoyer mes réponses';
+    document.getElementById('errorMsg').style.display = 'block';
+  }
+}
+</script>
+</body>
+</html>
